@@ -1,13 +1,14 @@
-import os
 import json
-import sys
-from dotenv import load_dotenv
+import os
+import time
+from pathlib import Path
 
-from pydantic import BaseModel, Field
-from crewai import Agent, LLM
-from crewai.tools import BaseTool
-from crewai.mcp import MCPServerStdio
-import serpapi
+from dotenv import load_dotenv
+from pydantic import BaseModel
+
+from crewai import Agent, Flow, LLM
+from crewai.flow.flow import listen, start
+from crewai.mcp import MCPServerHTTP
 
 load_dotenv()
 
@@ -38,10 +39,12 @@ class SerpApiSearchTool(BaseTool):
     args_schema: type[BaseModel] = SearchInput
 
     def _run(self, query: str) -> str:
+        # search Google using SerpAPI
         client = serpapi.Client(api_key=os.environ["SERPAPI_KEY"])
         results = client.search({"engine": "google", "q": query})
 
         organic_results = results.get("organic_results", [])[:5]
+
         return json.dumps(
             [
                 {
