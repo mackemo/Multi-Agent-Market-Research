@@ -1,2 +1,2 @@
-crewai
+crewai[openai]
 python-dotenv

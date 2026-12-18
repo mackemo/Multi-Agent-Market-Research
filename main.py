@@ -1,7 +1,23 @@
+import os
+
 from dotenv import load_dotenv
-from crewai import Agent
+from crewai import Agent, LLM
 
 load_dotenv()
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+# Initialize the LLM
+# ---------------------
+MODEL_NAME = "gpt-4o-mini"
+
+llm = LLM(
+    model=f"openai/{MODEL_NAME}",
+    api_key=OPENAI_API_KEY,
+    temperature=0,
+)
+
+
 
 # Four Agents (Head Planner, Research Agent, Analyst Agent, Strategy Agent)
 # ---------------------
@@ -12,7 +28,7 @@ head_planner = Agent(
         "You lead market research and go-to-market projects. "
         "You turn broad requests into focused questions and clear deliverables."
     ),
-    llm="openai/gpt-4o-mini",
+    llm=llm
 )
 
 research_agent = Agent(
@@ -22,7 +38,7 @@ research_agent = Agent(
         "You are a careful market researcher. You prefer primary and reputable "
         "sources, include source links, and flag information you cannot verify."
     ),
-    llm="openai/gpt-4o-mini",
+    llm=llm
 )
 
 analyst_agent = Agent(
@@ -33,7 +49,7 @@ analyst_agent = Agent(
         "and synthesize findings using SWOT and 4P or 7P analysis. "
         "You do not fill gaps with guesses."
     ),
-    llm="openai/gpt-4o-mini",
+    llm=llm
 )
 
 strategy_agent = Agent(
@@ -43,5 +59,5 @@ strategy_agent = Agent(
         "You are a product marketing strategist. You develop target customer "
         "profiles, positioning, messaging, channel recommendations, and launch plans."
     ),
-    llm="openai/gpt-4o-mini",
+    llm=llm
 )
