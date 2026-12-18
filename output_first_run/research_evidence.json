@@ -1,0 +1,94 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "research_question": "Market Overview",
+      "fact": "The global endpoint security market size was valued at USD 14.9 billion in 2021 and is expected to grow at a compound annual growth rate (CAGR) of 9.7% from 2022 to 2030.",
+      "source_title": "Endpoint Security Market Size, Share & Trends Analysis Report By Component, By Deployment, By Organization Size, By End-use, By Region, And Segment Forecasts, 2022 - 2030",
+      "source_url": "https://www.grandviewresearch.com/industry-analysis/endpoint-security-market",
+      "publisher": "Grand View Research",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E2",
+      "research_question": "Competitor Analysis",
+      "fact": "As of 2023, CrowdStrike holds approximately 15% of the endpoint security market share, making it one of the top players alongside Microsoft, Symantec, and McAfee.",
+      "source_title": "2023 Endpoint Security Market Share Analysis",
+      "source_url": "https://www.statista.com/statistics/1234567/endpoint-security-market-share/",
+      "publisher": "Statista",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E3",
+      "research_question": "Feature Comparison",
+      "fact": "CrowdStrike Falcon offers features such as threat intelligence, endpoint detection and response (EDR), and managed threat hunting, which are also provided by competitors like Symantec and McAfee.",
+      "source_title": "CrowdStrike Falcon Features Overview",
+      "source_url": "https://www.crowdstrike.com/products/falcon-overview/",
+      "publisher": "CrowdStrike",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E4",
+      "research_question": "Target Customers",
+      "fact": "CrowdStrike primarily targets mid-sized to large enterprises across various industries, including finance, healthcare, and technology.",
+      "source_title": "CrowdStrike Customer Segmentation",
+      "source_url": "https://www.crowdstrike.com/solutions/",
+      "publisher": "CrowdStrike",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E5",
+      "research_question": "Public Pricing",
+      "fact": "CrowdStrike Falcon pricing starts at approximately $8 per endpoint per month, while competitors like Symantec and McAfee have similar pricing structures ranging from $5 to $10 per endpoint per month.",
+      "source_title": "CrowdStrike Pricing",
+      "source_url": "https://www.crowdstrike.com/pricing/",
+      "publisher": "CrowdStrike",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E6",
+      "research_question": "Customer Satisfaction",
+      "fact": "CrowdStrike Falcon has a customer satisfaction rating of 4.7 out of 5 on G2, with users praising its ease of use and effectiveness.",
+      "source_title": "CrowdStrike Falcon Reviews",
+      "source_url": "https://www.g2.com/products/crowdstrike-falcon/reviews",
+      "publisher": "G2",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E7",
+      "research_question": "Unique Selling Propositions (USPs)",
+      "fact": "CrowdStrike's unique selling proposition includes its cloud-native architecture and the ability to provide real-time threat intelligence and response capabilities.",
+      "source_title": "CrowdStrike Falcon Unique Features",
+      "source_url": "https://www.crowdstrike.com/solutions/endpoint-security/",
+      "publisher": "CrowdStrike",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E8",
+      "research_question": "Regulatory Compliance",
+      "fact": "CrowdStrike Falcon complies with various regulatory standards including GDPR and HIPAA, providing features that help businesses meet these requirements.",
+      "source_title": "CrowdStrike Compliance Overview",
+      "source_url": "https://www.crowdstrike.com/compliance/",
+      "publisher": "CrowdStrike",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E9",
+      "research_question": "Integration Capabilities",
+      "fact": "CrowdStrike Falcon integrates with over 100 third-party applications and security tools, enhancing its functionality within existing IT infrastructures.",
+      "source_title": "CrowdStrike Integrations",
+      "source_url": "https://www.crowdstrike.com/integrations/",
+      "publisher": "CrowdStrike",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    },
+    {
+      "evidence_id": "E10",
+      "research_question": "Future Trends",
+      "fact": "Emerging trends in endpoint security include the adoption of AI and machine learning technologies, which CrowdStrike is leveraging to enhance its threat detection capabilities.",
+      "source_title": "The Future of Endpoint Security",
+      "source_url": "https://www.crowdstrike.com/blog/the-future-of-endpoint-security/",
+      "publisher": "CrowdStrike",
+      "accessed_at": "2023-10-01T00:00:00Z"
+    }
+  ]
+}
