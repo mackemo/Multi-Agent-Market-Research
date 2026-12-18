@@ -1,7 +1,11 @@
 import os
-
+import json
 from dotenv import load_dotenv
+
+from pydantic import BaseModel, Field
 from crewai import Agent, LLM
+from crewai.tools import BaseTool
+import serpapi
 
 load_dotenv()
 
@@ -16,6 +20,38 @@ llm = LLM(
     api_key=OPENAI_API_KEY,
     temperature=0,
 )
+
+
+# SerpAPI for Google Search
+# ---------------------
+class SearchInput(BaseModel):
+    query: str = Field(description="A focused market research search query")
+
+
+class SerpApiSearchTool(BaseTool):
+    name: str = "serpapi_google_search"
+    description: str = (
+        "Search Google and return result titles, links, and snippets."
+    )
+    args_schema: type[BaseModel] = SearchInput
+
+    def _run(self, query: str) -> str:
+        client = serpapi.Client(api_key=os.environ["SERPAPI_KEY"])
+        results = client.search({"engine": "google", "q": query})
+
+        organic_results = results.get("organic_results", [])[:5]
+        return json.dumps(
+            [
+                {
+                    "title": item.get("title"),
+                    "url": item.get("link"),
+                    "snippet": item.get("snippet"),
+                }
+                for item in organic_results
+            ],
+            indent=2,
+        )
+
 
 
 
@@ -38,6 +74,7 @@ research_agent = Agent(
         "You are a careful market researcher. You prefer primary and reputable "
         "sources, include source links, and flag information you cannot verify."
     ),
+    tools=[SerpApiSearchTool()],
     llm=llm
 )
 
@@ -61,3 +98,13 @@ strategy_agent = Agent(
     ),
     llm=llm
 )
+
+# Testing Agents
+# ---------------------
+if __name__ == "__main__":
+    result = research_agent.kickoff(
+        "Use the search tool to find three established inventory "
+        "forecasting products for small retailers. Return the product "
+        "names and source links."
+    )
+    print(result.raw)
