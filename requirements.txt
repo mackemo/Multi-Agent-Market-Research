@@ -1,3 +1,7 @@
 crewai[openai]
 python-dotenv
 serpapi
+fastmcp
+mcp
+requests
+beautifulsoup4
