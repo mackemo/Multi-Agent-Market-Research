@@ -87,6 +87,7 @@ def log_fetched_page(record: dict) -> None:
 # -----------------------
 @mcp.tool()
 def search_web(query: str, num_results: int = 5) -> dict:
+    """Search Google using SerpApi and return result titles, URLs, and snippets."""
     # search Google using SerpAPI
     client = serpapi.Client(api_key=SERPAPI_KEY)
     results = client.search({
@@ -117,6 +118,7 @@ def search_web(query: str, num_results: int = 5) -> dict:
 # -----------------------
 @mcp.tool()
 def fetch_page(url: str) -> dict:
+    """Fetch a public webpage and return its readable text and source metadata."""
     # check if url is valid)
     parsed_url = urlparse(url)
     if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
