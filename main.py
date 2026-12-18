@@ -1,13 +1,14 @@
-import os
 import json
-import sys
-from dotenv import load_dotenv
+import os
+import time
+from pathlib import Path
 
-from pydantic import BaseModel, Field
-from crewai import Agent, LLM
-from crewai.tools import BaseTool
-from crewai.mcp import MCPServerStdio
-import serpapi
+from dotenv import load_dotenv
+from pydantic import BaseModel
+
+from crewai import Agent, Flow, LLM
+from crewai.flow.flow import listen, start
+from crewai.mcp import MCPServerHTTP
 
 load_dotenv()
 
@@ -23,37 +24,28 @@ llm = LLM(
     temperature=0,
 )
 
-
-# SerpAPI for Google Search
+# Points CrewAI to local MCP server created in mcp_server.py
 # ---------------------
-class SearchInput(BaseModel):
-    query: str = Field(description="A focused market research search query")
+market_research_mcp = MCPServerHTTP(
+    url="http://127.0.0.1:8000/mcp",
+    streamable=True,
+)
 
 
-class SerpApiSearchTool(BaseTool):
-    name: str = "serpapi_google_search"
-    description: str = (
-        "Search Google and return result titles, links, and snippets."
-    )
-    args_schema: type[BaseModel] = SearchInput
+# Init models for research evidence
+# ---------------------
+class EvidenceItem(BaseModel):
+    evidence_id: str
+    research_question: str
+    fact: str
+    source_title: str
+    source_url: str
+    publisher: str
+    accessed_at: str
 
-    def _run(self, query: str) -> str:
-        client = serpapi.Client(api_key=os.environ["SERPAPI_KEY"])
-        results = client.search({"engine": "google", "q": query})
 
-        organic_results = results.get("organic_results", [])[:5]
-        return json.dumps(
-            [
-                {
-                    "title": item.get("title"),
-                    "url": item.get("link"),
-                    "snippet": item.get("snippet"),
-                }
-                for item in organic_results
-            ],
-            indent=2,
-        )
-
+class ResearchEvidence(BaseModel):
+    evidence: list[EvidenceItem]
 
 
 
@@ -61,45 +53,58 @@ class SerpApiSearchTool(BaseTool):
 # ---------------------
 head_planner = Agent(
     role="Head Planner",
-    goal="Turn the project brief into a clear research plan and coordinate the work.",
+    goal="Plan the research and review the final GTM document.",
     backstory=(
-        "You lead market research and go-to-market projects. "
-        "You turn broad requests into focused questions and clear deliverables."
+        "You coordinate market research and GTM work. You turn briefs into "
+        "specific research questions and check final deliverables for clarity."
     ),
-    llm=llm
+    llm=llm,
+    verbose=True,
 )
 
 research_agent = Agent(
     role="Research Agent",
-    goal="Find reliable evidence about the market, competitors, and pricing.",
+    goal="Find reliable market evidence and record its source.",
     backstory=(
-        "You are a careful market researcher. You prefer primary and reputable "
-        "sources, include source links, and flag information you cannot verify."
+        "You are a careful researcher. Prefer primary and reputable sources. "
+        "Use the search and page-fetching tools, cite URLs, and do not invent facts."
     ),
-    tools=[SerpApiSearchTool()],
-    llm=llm
+    # Uses web search tools provided by the MarketResearch MCP
+    mcps=[market_research_mcp],
+    llm=llm,
+    verbose=True,
 )
 
 analyst_agent = Agent(
     role="Analyst Agent",
-    goal="Compare competitors and make sense of the collected research.",
+    goal="Compare competitors and synthesize the collected evidence.",
     backstory=(
-        "You are a market analyst. You create competitor and pricing comparisons "
-        "and synthesize findings using SWOT and 4P or 7P analysis. "
-        "You do not fill gaps with guesses."
+        "You create competitor and pricing comparisons, SWOT, and 4P or 7P "
+        "analysis. Mark missing information instead of guessing."
     ),
-    llm=llm
+    llm=llm,
+    verbose=True,
 )
 
 strategy_agent = Agent(
     role="Strategy Agent",
-    goal="Draft a practical, differentiated go-to-market plan from the research.",
+    goal="Draft a practical, differentiated go-to-market plan.",
     backstory=(
-        "You are a product marketing strategist. You develop target customer "
-        "profiles, positioning, messaging, channel recommendations, and launch plans."
+        "You develop target customer profiles, positioning, messaging, "
+        "channels, and an actionable launch plan using the supplied analysis."
     ),
-    llm=llm
+    llm=llm,
+    verbose=True,
 )
+
+
+# Save outputs from Agents to a file
+# ---------------------
+def save_output(filename: str, contents: str) -> None:
+    output_dir = Path("output")
+    output_dir.mkdir(exist_ok=True)
+    (output_dir / filename).write_text(contents, encoding="utf-8")
+
 
 # Testing Agents
 # ---------------------
